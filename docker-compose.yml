@@ -1,0 +1,19 @@
+services:
+  valkey:
+    image: valkey/valkey-bundle:9.1
+    profiles: ["valkey"]
+    ports: ["6379:6379"]
+    environment:
+      VALKEY_EXTRA_FLAGS: "--maxmemory 2gb --io-threads 4"
+    cpus: 4
+    mem_limit: 3g
+
+  dragonfly:
+    image: docker.dragonflydb.io/dragonflydb/dragonfly:v2.1.0
+    profiles: ["dragonfly"]
+    ports: ["6380:6379"]
+    command: ["--maxmemory=2gb", "--proactor_threads=4"]
+    ulimits:
+      memlock: -1
+    cpus: 4
+    mem_limit: 3g
