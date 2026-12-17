@@ -51,10 +51,11 @@ def catat(baris):
     print(baris)
 
 def ukuran_disk(db, r):
+    exec_db = ["docker", "compose", "--profile", db, "exec", "-T", db, "sh", "-c"]
+    subprocess.run(exec_db + ["rm -f /data/*"], check=True)   # hapus snapshot lama
     r.save()
-    out = subprocess.run(["docker", "compose", "--profile", db, "exec", "-T", db,
-                          "du", "-sk", "/data"], capture_output=True, text=True)
-    return round(int(out.stdout.split()[0]) / 1024, 1) if out.returncode == 0 else ""
+    out = subprocess.run(exec_db + ["du -sk /data"], capture_output=True, text=True, check=True)
+    return round(int(out.stdout.split()[0]) / 1024, 1)
 
 def main():
     db = sys.argv[1]
