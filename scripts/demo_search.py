@@ -27,15 +27,23 @@ r.flushall()
 muat(r, data, vektor)
 print("Data dimuat:", r.dbsize(), "record")
 
+mulai_indeks = time.perf_counter()
 jalankan("Buat indeks", "FT.CREATE", "idx", "ON", "HASH", "PREFIX", 1, "doc:", "SCHEMA", "label", "NUMERIC", "panjang", "NUMERIC", "vektor", "VECTOR", "HNSW", 10, "TYPE", "FLOAT32", "DIM", 384, "DISTANCE_METRIC", "COSINE", "M", 16, "EF_CONSTRUCTION", 200)
 
-for _ in range(120):
+for _ in range(180):
     info = r.execute_command("FT.INFO", "idx")
     kamus = {(k.decode() if isinstance(k, bytes) else k): v for k, v in zip(info[::2], info[1::2])}
-    print(" status indeks:", {k: kamus[k] for k in kamus if k in ("num_docs", "backfill_in_progress", "state")})
-    if kamus.get("num_docs") in (100000, b"100000", "100000") and str(kamus.get("backfill_in_progress", 0)) in ("0", "b'0'"):
+    n = int(kamus.get("num_docs", 0))
+    tertunda = str(kamus.get("backfill_in_progress", 0)) not in ("0", "b'0'")
+    try:
+        terindeks = r.execute_command("FT.SEARCH", "idx", "@label:[-inf +inf]", "LIMIT", 0, 0)[0]
+    except redis.ResponseError:
+        terindeks = 0
+    print(" status indeks:", {"num_docs": n, "backfill": kamus.get("backfill_in_progress"), "numerik_terindeks": terindeks})
+    if n == 100000 and not tertunda and terindeks == 100000:
         break
     time.sleep(2)
+print(f" indeks siap setelah {time.perf_counter() - mulai_indeks:.1f} detik")
 
 jalankan("Filter label = 1 (3 hasil pertama)", "FT.SEARCH", "idx", "@label:[1 1]", "LIMIT", 0, 3, "RETURN", 2, "label", "panjang")
 jalankan("Hitung dokumen dengan panjang 100-200", "FT.SEARCH", "idx", "@panjang:[100 200]", "LIMIT", 0, 0)
