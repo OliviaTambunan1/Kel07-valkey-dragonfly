@@ -1,0 +1,13 @@
+db,operasi,klien,ulangan,ops_detik,rata_ms,p95_ms,p99_ms,total_detik,memori_mb,disk_mb
+valkey,update,1,1,2232,0.447,0.889,1.124,8.96,229.7,
+valkey,update,1,2,2404,0.415,0.751,0.939,8.32,229.7,
+valkey,update,1,3,2124,0.47,0.844,1.007,9.41,229.7,
+valkey,update,8,1,5184,1.522,2.782,3.772,3.86,229.7,
+valkey,update,8,2,4664,1.686,3.143,4.166,4.29,229.7,
+valkey,update,8,3,4817,1.64,3.072,4.087,4.15,229.7,
+dragonfly,update,1,1,2034,0.491,0.881,1.448,9.83,218.7,
+dragonfly,update,1,2,2360,0.423,0.668,0.87,8.47,218.7,
+dragonfly,update,1,3,2331,0.428,0.751,1.018,8.58,218.7,
+dragonfly,update,8,1,3764,2.111,3.663,4.734,5.31,218.7,
+dragonfly,update,8,2,3594,2.209,3.773,4.914,5.56,218.7,
+dragonfly,update,8,3,3660,2.17,3.798,4.786,5.46,218.7,
