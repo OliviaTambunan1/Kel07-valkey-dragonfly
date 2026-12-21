@@ -1,0 +1,7 @@
+db,operasi,klien,ulangan,ops_detik,rata_ms,p95_ms,p99_ms,total_detik,memori_mb,disk_mb,recall_at_10,waktu_indeks_detik,memori_indeks_mb
+valkey,vector_top10,1,1,801,1.249,1.788,2.191,1.25,455.7,,0.902,33.0,227.3
+valkey,vector_top10,1,2,851,1.175,1.772,2.2,1.18,455.7,,0.898,32.4,224.5
+valkey,vector_top10,1,3,864,1.157,1.858,2.205,1.16,455.7,,0.897,28.5,224.5
+dragonfly,vector_top10,1,1,790,1.266,1.763,2.039,1.27,259.6,,0.903,29.5,40.9
+dragonfly,vector_top10,1,2,822,1.217,2.116,2.692,1.22,259.6,,0.907,30.7,40.9
+dragonfly,vector_top10,1,3,821,1.218,1.498,1.651,1.22,259.6,,0.9,29.2,40.9

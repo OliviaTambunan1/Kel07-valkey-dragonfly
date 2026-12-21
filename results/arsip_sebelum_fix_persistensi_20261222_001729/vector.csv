@@ -1,0 +1,4 @@
+db,operasi,klien,ulangan,ops_detik,rata_ms,p95_ms,p99_ms,total_detik,memori_mb,disk_mb,recall_at_10,waktu_indeks_detik,memori_indeks_mb
+valkey,vector_top10,1,1,1407,0.711,1.255,1.4,0.71,455.7,,0.896,28.7,226.0
+valkey,vector_top10,1,2,981,1.019,1.901,2.387,1.02,455.7,,0.9,29.4,224.5
+valkey,vector_top10,1,3,1021,0.98,1.483,1.674,0.98,455.7,,0.898,27.7,224.5

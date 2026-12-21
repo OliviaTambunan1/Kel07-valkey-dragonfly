@@ -1,0 +1,4 @@
+tahap, used_memory_mb, rss_mb
+1_kosong, 1.1, 49.9
+2_data_dimuat, 218.7, 283.9
+3_indeks_siap, 259.6, 338.9

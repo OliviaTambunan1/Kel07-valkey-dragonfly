@@ -1,4 +1,6 @@
 import numpy as np
+import os
+os.makedirs("data", exist_ok=True)
 from datasets import load_dataset
 from sentence_transformers import SentenceTransformer
 

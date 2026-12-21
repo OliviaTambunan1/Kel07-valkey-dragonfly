@@ -4,10 +4,13 @@ Tugas Basis Data Lanjut (12S3102), Institut Teknologi Del.
 
 ## Lingkungan uji
 - Laptop Acer, Windows 11 Home Single Language, CPU Intel Core i5-13420H (2.10 GHz), RAM 8 GB
-- Docker Desktop + WSL2 (dibatasi 8 CPU dan 4 GB lewat .wslconfig)
-- Valkey valkey/valkey-bundle:9.1 (4 thread I/O), Dragonfly v2.1.0 (4 proactor thread)
-- Batas kontainer sama: 4 CPU, 3 GB memori, maxmemory 2 GB. Kedua DB diuji bergantian.
-- Persistensi: [ISI dari results/lingkungan_*.txt]
+- Docker Desktop + WSL2, dibatasi lewat .wslconfig: memory=4GB, processors=8, swap=2GB
+- Valkey: valkey/valkey-bundle:9.1 (4 thread I/O), persistensi snapshot dimatikan permanen
+  lewat `command: valkey-server --save ""` di docker-compose.yml
+- Dragonfly: v2.1.0 (4 proactor thread), persistensi snapshot nonaktif secara bawaan
+  (snapshot_cron kosong)
+- Batas kontainer sama: 4 CPU, 3 GB memori, maxmemory 2 GB
+- Kedua DB diuji bergantian, tidak berjalan bersamaan
 
 ## Dataset
 AG News, 100.000 record, embedding MiniLM 384 dimensi, 1.000 query, seed 42.
@@ -25,7 +28,7 @@ python -m venv .venv
 pip install -r requirements.txt
 python scripts\siapkan_data.py
 
-Per database (ganti valkey dengan dragonfly):
+Per database (ganti valkey dengan dragonfly, port 6379/6380):
 docker compose --profile valkey up -d
 python scripts\catat_lingkungan.py valkey
 python scripts\bench_insert_read.py valkey
@@ -35,5 +38,13 @@ python scripts\bench_vector.py valkey
 python scripts\ukur_memori.py valkey
 docker compose --profile valkey down
 
-Olah hasil: python scripts\olah_semua.py results
-Demo sintaks pencarian dan vector: python scripts\demo_search.py valkey
+Cek silang klien (dari dalam jaringan Docker, untuk menghindari hambatan klien Python):
+docker run --rm --network kel07-valkey-dragonfly_default --entrypoint valkey-benchmark \
+  valkey/valkey-bundle:9.1 -h valkey -p 6379 -t set,get -n 1000000 -c 50 --threads 4 -r 100000 -d 256 --csv
+
+Olah hasil dan buat grafik:
+python scripts\olah_semua.py results
+python scripts\grafik_tambahan.py
+
+Demo sintaks pencarian dan vector:
+python scripts\demo_search.py valkey
