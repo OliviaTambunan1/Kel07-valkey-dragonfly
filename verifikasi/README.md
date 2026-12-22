@@ -43,12 +43,13 @@ Dokumen ini mencatat hasil uji ulang (reproducibility check) repositori **Kelomp
 | `scripts/bench_vector.py <db>` | Berhasil | Berhasil | 3 ulangan, top-10 + recall@10 |
 | `scripts/ukur_memori.py <db>` | Berhasil | Berhasil | Dijalankan 1× per DB setelah restart kontainer bersih |
 | `docker compose --profile <db> down` | Berhasil | Berhasil | Kontainer & network dihapus bersih |
+| `valkey-benchmark` (cek silang 1 juta ops) | Berhasil | Berhasil | 3 ulangan SET/GET (`-c 50 --threads 4 -d 256`) → `crosscheck_<db>_1juta.txt` |
 | `scripts/olah_semua.py results` | Berhasil | — | Menghasilkan `ringkasan_semua.csv`, `grafik_ops_detik.png`, `grafik_p95_ms.png` |
 | `scripts/grafik_tambahan.py` | Berhasil | — | Menghasilkan `grafik_memori.png`, `grafik_disk.png` |
 
 *\*Output `valkey` untuk `catat_lingkungan.py`, `bench_insert_read.py`, dan `bench_filter_agregasi.py` sudah selesai dijalankan pada sesi sebelumnya sebelum `bench_update.py` dijalankan ulang.*
 
-*Catatan cakupan:* Uji cek silang `valkey-benchmark` (1 juta operasi) tidak diulang pada folder `verifikasi/`, dan `ukur_memori.py` dijalankan 1× per DB (bukan 3× seperti di `results/`).
+*Catatan cakupan:* `ukur_memori.py` dijalankan 1× per DB (bukan 3× seperti di `results/`). Detail versi Docker & engine tersimpan di `verifikasi/versi.txt`. Saat cek silang Dragonfly muncul peringatan `WARNING: Could not fetch server CONFIG` di stderr, namun pengujian tetap selesai normal.
 
 ---
 
@@ -122,7 +123,16 @@ Angka diambil dari rata-rata 3 ulangan pada `results/ringkasan_semua.csv` (Olivi
 | Ukuran snapshot disk | Valkey | 171,9 MB | 171,9 MB |
 | Ukuran snapshot disk | Dragonfly | 173,6 MB | 173,6 MB |
 
-### c. Ringkasan Temuan Verifikasi
+### c. Cek Silang Server (`valkey-benchmark`, 1 juta operasi × 3 ulangan)
+
+| Operasi | DB | Olivia (`results/`, RPS) | Artha (`verifikasi/`, RPS) |
+|---|---|---:|---:|
+| `SET` | Valkey | 210.261–249.813 | 75.358–88.849 |
+| `GET` | Valkey | 249.875–266.596 | 78.364–93.006 |
+| `SET` | Dragonfly | 173.792–199.840 | 72.690–78.394 |
+| `GET` | Dragonfly | 173.822–181.554 | 81.579–81.606 |
+
+### d. Ringkasan Temuan Verifikasi
 
 - **Reproduktibilitas terkonfirmasi:** Semua skrip berjalan tanpa bug kode pada repositori. Metrik yang tidak bergantung pada kecepatan CPU/latensi klien (memori data, overhead indeks vektor, ukuran snapshot disk, dan `recall@10`) hampir identik antara kedua laptop.
 - **Pola yang tetap sama:** DragonflyDB konsisten jauh lebih hemat memori untuk indeks vektor (~40,9 MB vs ~225–226 MB pada Valkey), unggul pada `agregasi`, serta membangun indeks filter lebih cepat; Valkey konsisten sedikit lebih unggul pada `bulk_insert` dan `read`.
