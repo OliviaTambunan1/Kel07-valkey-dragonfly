@@ -19,6 +19,7 @@ AG News, 100.000 record, embedding MiniLM 384 dimensi, 1.000 query, seed 42.
 - docker-compose.yml: instalasi kedua DB (profil valkey dan dragonfly)
 - scripts/: persiapan data, benchmark, demo, olah hasil
 - results/: hasil final (CSV mentah, ringkasan, grafik, cek silang, memori)
+- verifikasi/: bukti uji ulang (reproducibility check) di laptop kedua beserta catatan perbandingan dengan `results/`
 - docs/gambar/: tangkapan layar bukti
 - ujicoba/: percobaan awal, BUKAN hasil final
 
@@ -27,6 +28,8 @@ python -m venv .venv
 .venv\Scripts\activate
 pip install -r requirements.txt
 python scripts\siapkan_data.py
+
+Catatan: pastikan virtual environment aktif (atau panggil `.venv\Scripts\python.exe` langsung) agar tidak muncul `ModuleNotFoundError: No module named 'redis'` akibat memakai Python global.
 
 Per database (ganti valkey dengan dragonfly, port 6379/6380):
 docker compose --profile valkey up -d
